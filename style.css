@@ -1,0 +1,244 @@
+:root {
+    --doraemon-blue: #0081d6; /* Keep primary blue */
+    --doraemon-red: #d32f2f; /* Keep primary red */
+    --doraemon-yellow: #FFD700; /* New: Golden yellow for accents */
+    --doraemon-white: #f5f5f5;
+    --card-bg: #4a4a4a; /* Slightly lighter dark for contrast */
+    --pouch-bg-light: #ececec; /* Lighter white for pouch */
+    --pouch-hole-dark: #3a3a3a; /* Darker hole */
+}
+
+body {
+    font-family: 'Poppins', sans-serif; /* A more modern font */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0a3d62, #0081d6); /* Gradient blue background */
+    color: var(--doraemon-white);
+    text-align: center;
+    overflow: hidden;
+    margin: 0;
+}
+
+.doraemon-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+    background-size: 50px 50px;
+    animation: background-move 20s linear infinite;
+    z-index: -1;
+}
+
+@keyframes background-move {
+    from { background-position: 0 0; }
+    to { background-position: 50px 50px; }
+}
+
+/* Updated Styles for background images with sliding entrance */
+.bg-doraemon-left,
+.bg-nobita-right {
+    position: fixed;
+    top: 50%;
+    opacity: 0.9; /* Slightly less transparent */
+    z-index: 0;
+    pointer-events: none;
+    height: auto;
+    transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* Smoother slide transition */
+}
+
+/* Doraemon (on broom) - Now on the RIGHT */
+.bg-nobita-right {
+    /* Initial state: completely off-screen to the right */
+    right: -60%; /* Adjusted to be completely off-screen */
+    transform: translateY(-100%) scale(2) rotate(5deg); /* Double size, slight rotation */
+    width: 60%;
+    animation: slideInRight 1.5s ease-out forwards, floatRight 4s ease-in-out infinite alternate-reverse 1.5s; /* Slide in then float */
+    animation-delay: 0.5s; /* Delay slide in slightly */
+}
+
+/* Nobita (scared) - Now on the LEFT */
+.bg-doraemon-left {
+    /* Initial state: completely off-screen to the left */
+    left: -45%; /* Adjusted to be completely off-screen */
+    transform: translateY(-50%) scale(1.5) rotate(-5deg); /* 1.5 times size, slight rotation */
+    width: 45%;
+    animation: slideInLeft 1.5s ease-out forwards, floatLeft 3s ease-in-out infinite alternate 1.5s; /* Slide in then float */
+    animation-delay: 0.2s; /* Delay slide in slightly */
+}
+
+/* Keyframes for sliding entrance */
+@keyframes slideInLeft {
+    0% { left: -45%; } /* Start off-screen */
+    100% { left: -10%; } /* End at target position */
+}
+
+@keyframes slideInRight {
+    0% { right: -60%; } /* Start off-screen */
+    100% { right: -5%; } /* End at target position */
+}
+
+
+/* Floating Animations (adjusted slightly for new scales) */
+@keyframes floatLeft { /* For Nobita */
+    0% { transform: translateY(-20%) scale(1.75) rotate(-5deg); }
+    100% { transform: translateY(-30%) scale(1.75) rotate(-3deg); }
+}
+
+@keyframes floatRight { /* For Doraemon */
+    0% { transform: translateY(-50%) scale(1.25) rotate(5deg); }
+    100% { transform: translateY(-40%) scale(1.25) rotate(7deg); }
+}
+
+
+/* Refined Main Container & Pouch */
+.container {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 550px; /* Slightly wider */
+    padding: 40px; /* More padding */
+    background: linear-gradient(145deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05)); /* Subtle gradient for depth */
+    border-radius: 20px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.4); /* Stronger shadow */
+    backdrop-filter: blur(5px); /* Frosted glass effect */
+    border: 1px solid rgba(255,255,255,0.2); /* Light border */
+    z-index: 1;
+}
+
+h1 {
+    font-size: 3rem; /* Larger title */
+    margin-bottom: 2.5rem; /* More space */
+    color: var(--doraemon-white);
+    text-shadow: 3px 3px 7px rgba(0,0,0,0.5); /* Stronger text shadow */
+    letter-spacing: 2px; /* A bit more space between letters */
+}
+
+.pouch-container {
+    position: relative;
+    width: 320px; /* Slightly larger */
+    height: 420px; /* Slightly larger */
+    background: var(--pouch-bg-light); /* Lighter pouch white */
+    border-radius: 20px; /* More rounded */
+    border-bottom-left-radius: 160px; /* Maintain proportions */
+    border-bottom-right-radius: 160px; /* Maintain proportions */
+    box-shadow: inset 0 5px 15px rgba(0,0,0,0.2), 0 15px 30px rgba(0,0,0,0.3); /* Inner and outer shadow */
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 3px solid var(--doraemon-blue); /* Doraemon blue border */
+}
+
+.pouch-hole {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 60px; /* Taller hole */
+    background: var(--pouch-hole-dark); /* Darker hole */
+    border-radius: 0 0 60px 60px; /* Rounded bottom for hole */
+    box-shadow: inset 0 -5px 10px rgba(0,0,0,0.5); /* Inner shadow for depth */
+}
+
+.gadget-card {
+    position: absolute;
+    width: 85%; /* Slightly smaller relative to pouch */
+    height: 80%; /* Slightly smaller relative to pouch */
+    background: var(--card-bg);
+    color: var(--doraemon-white);
+    border-radius: 15px; /* More rounded */
+    box-shadow: 0 8px 25px rgba(0,0,0,0.4); /* Stronger shadow for card */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+    padding: 25px; /* More padding */
+    top: 50%;
+    transform: translateY(100%) scale(0.7); /* Smaller initial scale */
+    transition: all 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55); /* Slower, bouncier transition */
+    z-index: 1;
+    border: 2px solid var(--doraemon-yellow); /* Yellow border for gadget card */
+}
+
+.gadget-card.hidden {
+    opacity: 0;
+    transform: translateY(100%) scale(0.7);
+    pointer-events: none;
+}
+
+.gadget-card.show {
+    opacity: 1;
+    transform: translateY(-50%) scale(1);
+}
+
+#gadget-image {
+    width: 180px; /* Larger image */
+    height: 180px; /* Larger image */
+    object-fit: contain;
+    margin: 15px 0;
+    filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.4)); /* Stronger glow */
+}
+
+#gadget-name {
+    font-size: 2rem; /* Larger name */
+    font-weight: bold;
+    color: var(--doraemon-yellow); /* Yellow for name */
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.5); /* Stronger text shadow */
+    margin-bottom: 10px;
+}
+
+#gadget-description {
+    font-size: 1.1rem; /* Larger description */
+    font-style: italic;
+    text-align: center;
+    padding: 0 15px;
+    line-height: 1.5; /* Better readability */
+    color: #e0e0e0;
+}
+
+#initial-message {
+    font-size: 1.3rem; /* Larger initial message */
+    color: #777;
+    z-index: 2;
+}
+
+.spinner {
+    border: 6px solid rgba(255, 255, 255, 0.3);
+    border-top: 6px solid var(--doraemon-yellow); /* Yellow spinner */
+    border-radius: 50%;
+    width: 60px; /* Larger spinner */
+    height: 60px; /* Larger spinner */
+    animation: spin 1s linear infinite;
+    z-index: 2;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+button {
+    padding: 18px 35px; /* Larger button */
+    font-size: 1.3rem; /* Larger font */
+    background-color: var(--doraemon-red);
+    color: var(--doraemon-white);
+    border: none;
+    border-radius: 30px; /* More rounded button */
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 3rem; /* More space */
+    transition: all 0.4s ease; /* Slower transition */
+    box-shadow: 0 8px 20px rgba(211, 47, 47, 0.5); /* Stronger shadow */
+    letter-spacing: 1px;
+}
+
+button:hover {
+    transform: translateY(-5px) scale(1.02); /* More pronounced lift and slight scale */
+    box-shadow: 0 12px 25px rgba(211, 47, 47, 0.8); /* Even stronger shadow */
+    background-color: #e53935; /* Slightly lighter red on hover */
+}

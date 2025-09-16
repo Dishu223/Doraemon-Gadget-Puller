@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doraemon's Gadget Pouch</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <img src="nobita_scared.png" alt="Nobita scared" class="bg-doraemon-left">
+    <img src="doraemon_broom.png" alt="Doraemon on broom" class="bg-nobita-right">
+
+    <div class="doraemon-background"></div>
+
+    <div class="container">
+        <h1>Doraemon's Gadget Pouch</h1>
+        <div class="pouch-container">
+            <div class="pouch-hole"></div>
+            <div id="gadget-card" class="gadget-card hidden">
+                <h2 id="gadget-name"></h2>
+                <img id="gadget-image" src="" alt="Gadget Image">
+                <p id="gadget-description"></p>
+            </div>
+            <div id="loading-spinner" class="spinner"></div>
+            <p id="initial-message">Press the button to reveal a gadget!</p>
+        </div>
+        
+        <button id="get-gadget-btn">Draw a Gadget</button>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>

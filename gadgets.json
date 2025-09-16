@@ -1,0 +1,42 @@
+[
+    {
+        "name": "Anywhere Door",
+        "description": "A pink door that can transport you to any location you desire, as long as you can visualize it.",
+        "image": "Anywhere_Door.png"
+    },
+    {
+        "name": "Bamboo-Copter",
+        "description": "A small propeller that attaches to your head, allowing you to fly anywhere in the sky.",
+        "image": "copter.png"
+    },
+    {
+        "name": "Time Machine",
+        "description": "A machine that allows travel through time to the past or future.",
+        "image": "time_machine.png"
+    },
+    {
+        "name": "Memory Bread",
+        "description": "Bread that allows you to memorize anything by eating it after pressing it on text.",
+        "image": "bread.png"
+    },
+    {
+        "name": "Air Pistol",
+        "description": "A gun that fires compressed air bullets that can knock down almost anything.",
+        "image": "air_canon.png"
+    },
+    {
+        "name": "Small Light",
+        "description": "A flashlight that shrinks or enlarges any object it shines upon.",
+        "image": "small_light.png"
+    },
+    {
+        "name": "4D Pocket",
+        "description": "Doraemon's famous pouch, which holds all his futuristic gadgets.",
+        "image": "4d_pocket.png"
+    },
+    {
+        "name": "Mini-Doras",
+        "description": "Rame-Tade, Rame-Tade, Namaka Namaka!!!",
+        "image": "minidoras.png"
+    }
+]
